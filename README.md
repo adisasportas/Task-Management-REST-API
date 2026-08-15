@@ -1,85 +1,284 @@
-# Personal Task Manager API
+# Task Management REST API
 
-Welcome to the Personal Task Manager API project! This API allows users to manage tasks by performing CRUD (Create, Read, Update, Delete) operations.
+A backend REST API for managing users, tasks, and categories.
 
-## Project Setup
+The project was developed with Node.js, Express, MongoDB, and Mongoose and demonstrates CRUD operations, REST API development, password hashing, JWT authentication, route protection, and database modeling.
 
-To set up the project, follow these steps:
+## Features
 
-1. Clone the repository to your local machine:
-git clone <repository-url>
+* User creation and management
+* User login with JWT authentication
+* Password hashing using bcrypt
+* Create, read, update, and delete tasks
+* Task status and due-date management
+* Create, read, update, and delete categories
+* Protected task and category routes
+* MongoDB integration using Mongoose
+* RESTful routing with Express
+* Server health-check endpoint
 
+## Technologies
 
-2. Navigate to the project directory:
-cd <project-directory>
+* Node.js
+* Express.js
+* JavaScript
+* MongoDB
+* Mongoose
+* JSON Web Token (JWT)
+* bcrypt
 
-3. Install dependencies using npm:
+## Project Structure
+
+```text
+.
+├── models/
+│   ├── Category.js
+│   ├── Task.js
+│   └── User.js
+│
+├── routes/
+│   ├── CategoriesRoutes.js
+│   ├── Taskroutes.js
+│   └── usersRoutes.js
+│
+├── db.js
+├── index.js
+├── resetDB.js
+├── package.json
+└── README.md
+```
+
+## Task Model
+
+A task contains the following fields:
+
+* `title`
+* `description`
+* `status`
+* `dueDate`
+
+Supported task statuses:
+
+* `Pending`
+* `InProgress`
+* `Completed`
+
+## Server
+
+The application runs locally on:
+
+```text
+http://localhost:5001
+```
+
+## Health Check
+
+### GET `/ping`
+
+Checks whether the server is running.
+
+Example response:
+
+```text
+Pong!
+```
+
+## User Endpoints
+
+### GET `/users`
+
+Get all users.
+
+Passwords are excluded from the returned user data.
+
+### GET `/users/:id`
+
+Get a specific user by ID.
+
+### POST `/users`
+
+Create a new user.
+
+Example request body:
+
+```json
+{
+  "username": "exampleUser",
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+The password is hashed using bcrypt before being stored.
+
+### POST `/users/login`
+
+Authenticate a user and generate a JWT.
+
+Example request body:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+A successful login returns a JWT that expires after one hour.
+
+### POST `/users/whoami`
+
+Decode a JWT and return the associated user ID.
+
+### PUT `/users/:id`
+
+Update an existing user.
+
+### PATCH `/users/:id/email`
+
+Update a user's email address.
+
+### DELETE `/users/:id`
+
+Delete a user.
+
+## Task Endpoints
+
+Task routes use JWT authentication.
+
+### GET `/tasks`
+
+Get all tasks.
+
+### GET `/tasks/:id`
+
+Get a specific task by ID.
+
+### POST `/tasks`
+
+Create a new task.
+
+Example request body:
+
+```json
+{
+  "title": "Complete project",
+  "description": "Finish the REST API project",
+  "status": "Pending",
+  "dueDate": "2026-08-30"
+}
+```
+
+### PUT `/tasks/:id`
+
+Update an existing task.
+
+### PATCH `/tasks/:id/title`
+
+Update only the title of a task.
+
+### DELETE `/tasks/:id`
+
+Delete a task.
+
+## Category Endpoints
+
+Category routes use JWT authentication.
+
+### GET `/categories`
+
+Get all categories.
+
+### GET `/categories/:id`
+
+Get a specific category by ID.
+
+### POST `/categories`
+
+Create a new category.
+
+Example request body:
+
+```json
+{
+  "name": "Development",
+  "description": "Software development tasks"
+}
+```
+
+### PUT `/categories/:id`
+
+Update an existing category.
+
+### PATCH `/categories/:id/name`
+
+Update the name of a category.
+
+### DELETE `/categories/:id`
+
+Delete a category.
+
+## Authentication
+
+Protected routes expect a JWT in the `Authorization` request header.
+
+Example:
+
+```text
+Authorization: <your-jwt-token>
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/adisasportas/Task-Management-REST-API.git
+```
+
+Navigate to the project:
+
+```bash
+cd Task-Management-REST-API
+```
+
+Install the dependencies:
+
+```bash
 npm install
+```
 
+Start the server:
 
-
-## Dependencies
-
-This project relies on the following dependencies:
-
-- Express.js: A minimal and flexible Node.js web application framework.
-
-    npm install express
-
-- Mongoose: A MongoDB object modeling tool designed to work in an asynchronous environment.
-
-    npm install mongoose
-
-- bcrypt: A library for hashing passwords.
-
-    npm install bcryptjs
-
-- jsonwebtoken: A library to generate and verify JWTs (JSON Web Tokens).
-
-    npm install jsonwebtoken
-
-
-
-## Running the API
-
-To run the API, execute the following command in your terminal:
-
+```bash
 npm start
-
-
-This command starts the server, and the API will be accessible at the specified endpoints.
-The server will be running at http://localhost:5001.
-
-## Configuration
-
-Before running the API, you need to configure the MongoDB connection. Open the `config/config.env` file and set the `MONGO_URI` variable to your MongoDB connection URI.
-
-MONGO_URI=mongodb://localhost:5001/taskmanager
-
-
-You can also configure other variables in this file such as `JWT_SECRET` for JWT token generation.
-
-## API Endpoints
-
-The following endpoints are available:
-
-- `POST /api/auth/register`: Register a new user.
-- `POST /api/auth/login`: Login with username and password to obtain JWT token.
-- `GET /api/tasks`: Get all tasks.
-- `POST /api/tasks`: Create a new task.
-- `GET /api/tasks/:id`: Get a specific task by ID.
-- `PUT /api/tasks/:id`: Update a task by ID.
-- `DELETE /api/tasks/:id`: Delete a task by ID.
-- `PATCH /api/tasks/:id/title`: Update the title of a task by ID.
-- `PATCH /api/users/:id/email`: Update the email of a user by ID.
-- `PATCH /api/categories/:id/name`: Update the name of a category by ID.
-
-## Usage
-
-After setting up and running the API, you can interact with it using HTTP requests. You can use tools like Postman or cURL to send requests to the defined endpoints.
-
-Ensure you include the necessary authentication token in the request headers for routes that require authentication. The token can be obtained by logging in with valid credentials and obtaining the JWT token from the login response.
+```
 
 ## Testing
 
-You can use tools like Postman to test the API endpoints. Be sure to go through the authentication process to get the JWT token before accessing protected routes.
+The API can be tested using tools such as:
+
+* Postman
+* Insomnia
+* cURL
+
+For protected routes, first obtain a JWT and include it in the `Authorization` header.
+
+## What This Project Demonstrates
+
+* Backend development with Node.js and Express
+* REST API design
+* CRUD operations
+* MongoDB and Mongoose
+* Schema-based data modeling
+* JWT authentication
+* Password hashing with bcrypt
+* Protected routes
+* Async/await
+* HTTP request handling and status codes
+
+## Author
+
+**Adi Sasportas**
+
+Practical Software Engineer focused on Java and Full-Stack Development.
