@@ -1,29 +1,15 @@
-const express = require('express');
 const db = require('./db');
-const app = express();
-const port = 5001;
+const app = require('./app');
 
-// Connect to the database
-db.connect();
+const port = process.env.PORT || 5001;
 
-// Middleware to parse JSON bodies
-app.use(express.json());
-
-
-app.get('/ping', (req, res) => {
-    console.log('I got ping!');
-    res.send('Pong!');
-});
-
-// User routes
-app.use('/users', require('./routes/usersRoutes'));
-
-// Task routes
-app.use('/tasks', require('./routes/Taskroutes')); 
-
-// Category routes
-app.use('/categories', require('./routes/CategoriesRoutes')); 
-// Listen on the configured port
-app.listen(port, () => {
-    console.log(`Server listening on port ${port}`);
-});
+db.connect()
+    .then(() => {
+        app.listen(port, () => {
+            console.log(`Server listening on port ${port}`);
+        });
+    })
+    .catch((err) => {
+        console.error('Failed to connect to MongoDB:', err.message);
+        process.exit(1);
+    });

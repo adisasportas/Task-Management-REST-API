@@ -1,3 +1,4 @@
+const bcrypt = require('bcrypt');
 const db = require('./db');
 const User = require('./models/User');
 const Task = require('./models/Task');
@@ -35,7 +36,11 @@ async function main() {
     console.log('Complete!');
 
     console.log('Inserting users...');
-    await User.insertMany(sampleUsers);
+    // Hash passwords so the sample users can actually log in
+    const hashedUsers = await Promise.all(
+        sampleUsers.map(async (u) => ({ ...u, password: await bcrypt.hash(u.password, 10) }))
+    );
+    await User.insertMany(hashedUsers);
     console.log('Complete!');
 
     console.log('Deleting all tasks...');
@@ -57,4 +62,8 @@ async function main() {
     await db.disconnect();
 }
 
-main();
+main().catch(async (err) => {
+    console.error(err);
+    await db.disconnect();
+    process.exit(1);
+});

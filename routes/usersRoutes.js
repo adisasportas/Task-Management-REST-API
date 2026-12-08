@@ -3,13 +3,14 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 const User = require('../models/User');
+const { verifyToken, requireSelf } = require('../middleware/auth');
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
 
 // Get all users
 // GET http://localhost:5001/users/
-router.get('/', async (req, res) => {
+router.get('/', verifyToken, async (req, res) => {
     try {
         const allUsers = await User.find().select('-password');
         res.json(allUsers);
@@ -22,7 +23,7 @@ router.get('/', async (req, res) => {
 
 // Get a single user by ID
 // GET http://localhost:5001/users/:id
-router.get('/:id', async (req, res) => {
+router.get('/:id', verifyToken, async (req, res) => {
     try {
         const user = await User.findById(req.params.id).select('-password');
 
@@ -69,6 +70,10 @@ router.post('/', async (req, res) => {
         res.status(201).send('User created');
     } catch (err) {
         console.error('Error creating user:', err);
+
+        if (err.code === 11000) {
+            return res.status(409).send('Username or email already in use');
+        }
 
         if (err.name === 'ValidationError') {
             return res.status(400).send(`Validation Error: ${err.message}`);
@@ -157,7 +162,7 @@ router.post('/whoami', (req, res) => {
 
 // Update user
 // PUT http://localhost:5001/users/:id
-router.put('/:id', async (req, res) => {
+router.put('/:id', verifyToken, requireSelf, async (req, res) => {
     try {
         const { username, email, password } = req.body;
 
@@ -198,7 +203,7 @@ router.put('/:id', async (req, res) => {
 
 // Update user email
 // PATCH http://localhost:5001/users/:id/email
-router.patch('/:id/email', async (req, res) => {
+router.patch('/:id/email', verifyToken, requireSelf, async (req, res) => {
     try {
         const { id } = req.params;
         const { email } = req.body;
@@ -238,7 +243,7 @@ router.patch('/:id/email', async (req, res) => {
 
 // Delete user
 // DELETE http://localhost:5001/users/:id
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, requireSelf, async (req, res) => {
     try {
         const deletedUser = await User.findByIdAndDelete(req.params.id);
 

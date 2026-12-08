@@ -1,17 +1,14 @@
 const mongoose = require('mongoose');
 
-const protocol = 'mongodb';
-const host = 'localhost:27017';
-const mongoUrl = `${protocol}://${host}`;
-
-const options = { dbName: 'finalproject' };
+const mongoUrl = process.env.MONGO_URL || 'mongodb://localhost:27017';
+const options = { dbName: process.env.DB_NAME || 'finalproject' };
 
 function connect() {
-    mongoose.connect(mongoUrl, options);
+    return mongoose.connect(mongoUrl, options);
 }
 
 function disconnect() {
-    mongoose.connection.close();
+    return mongoose.connection.close();
 }
 
 module.exports = { connect, disconnect };

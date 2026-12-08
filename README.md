@@ -225,27 +225,43 @@ Protected routes expect a JWT in the `Authorization` request header.
 Example:
 
 ```text
-Authorization: <your-jwt-token>
+Authorization: Bearer <your-jwt-token>
 ```
+
+User routes (`GET`, `PUT`, `PATCH`, `DELETE` on `/users`) are also protected. Users can only update or delete their own account (`403` otherwise). Registration (`POST /users`) and login stay public.
 
 ## Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/adisasportas/Task-Management-REST-API.git
+git clone https://github.com/adisasportas/task-management-api.git
 ```
 
 Navigate to the project:
 
 ```bash
-cd Task-Management-REST-API
+cd task-management-api
 ```
 
 Install the dependencies:
 
 ```bash
 npm install
+```
+
+Set environment variables (`JWT_SECRET` is required; the others have defaults):
+
+```bash
+export JWT_SECRET=change-me
+export MONGO_URL=mongodb://localhost:27017   # optional
+export PORT=5001                             # optional
+```
+
+Seed sample data (optional):
+
+```bash
+npm run resetDB
 ```
 
 Start the server:
@@ -256,7 +272,13 @@ npm start
 
 ## Testing
 
-The API can be tested using tools such as:
+Automated tests (no database needed):
+
+```bash
+npm test
+```
+
+The API can also be tested manually using tools such as:
 
 * Postman
 * Insomnia
