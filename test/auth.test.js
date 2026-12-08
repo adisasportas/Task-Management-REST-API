@@ -17,6 +17,7 @@ before(async () => {
 
 after(() => server.close());
 
+const VICTIM = '64b000000000000000000001';
 const tokenFor = (userId) => jwt.sign({ userId, username: 'u' }, process.env.JWT_SECRET);
 
 test('ping works without auth', async () => {
@@ -43,7 +44,7 @@ test('invalid token -> 401', async () => {
 });
 
 test("cannot delete another user's account -> 403", async () => {
-    const res = await fetch(`${base}/users/victim`, {
+    const res = await fetch(`${base}/users/${VICTIM}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${tokenFor('attacker')}` },
     });
@@ -51,7 +52,7 @@ test("cannot delete another user's account -> 403", async () => {
 });
 
 test("cannot change another user's email -> 403", async () => {
-    const res = await fetch(`${base}/users/victim/email`, {
+    const res = await fetch(`${base}/users/${VICTIM}/email`, {
         method: 'PATCH',
         headers: { Authorization: tokenFor('attacker'), 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: 'x@y.z' }),

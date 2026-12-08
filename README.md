@@ -6,26 +6,26 @@ The project was developed with Node.js, Express, MongoDB, and Mongoose and demon
 
 ## Features
 
-* User creation and management
-* User login with JWT authentication
-* Password hashing using bcrypt
-* Create, read, update, and delete tasks
-* Task status and due-date management
-* Create, read, update, and delete categories
-* Protected task and category routes
-* MongoDB integration using Mongoose
-* RESTful routing with Express
-* Server health-check endpoint
+-   User creation and management
+-   User login with JWT authentication
+-   Password hashing using bcrypt
+-   Create, read, update, and delete tasks
+-   Task status and due-date management
+-   Create, read, update, and delete categories
+-   Protected task and category routes
+-   MongoDB integration using Mongoose
+-   RESTful routing with Express
+-   Server health-check endpoint
 
 ## Technologies
 
-* Node.js
-* Express.js
-* JavaScript
-* MongoDB
-* Mongoose
-* JSON Web Token (JWT)
-* bcrypt
+-   Node.js
+-   Express.js
+-   JavaScript
+-   MongoDB
+-   Mongoose
+-   JSON Web Token (JWT)
+-   bcrypt
 
 ## Project Structure
 
@@ -37,9 +37,9 @@ The project was developed with Node.js, Express, MongoDB, and Mongoose and demon
 │   └── User.js
 │
 ├── routes/
-│   ├── CategoriesRoutes.js
-│   ├── Taskroutes.js
-│   └── usersRoutes.js
+│   ├── categories.js
+│   ├── tasks.js
+│   └── users.js
 │
 ├── db.js
 ├── index.js
@@ -52,16 +52,16 @@ The project was developed with Node.js, Express, MongoDB, and Mongoose and demon
 
 A task contains the following fields:
 
-* `title`
-* `description`
-* `status`
-* `dueDate`
+-   `title`
+-   `description`
+-   `status`
+-   `dueDate`
 
 Supported task statuses:
 
-* `Pending`
-* `InProgress`
-* `Completed`
+-   `Pending`
+-   `InProgress`
+-   `Completed`
 
 ## Server
 
@@ -103,9 +103,9 @@ Example request body:
 
 ```json
 {
-  "username": "exampleUser",
-  "email": "user@example.com",
-  "password": "password123"
+    "username": "exampleUser",
+    "email": "user@example.com",
+    "password": "password123"
 }
 ```
 
@@ -119,8 +119,8 @@ Example request body:
 
 ```json
 {
-  "email": "user@example.com",
-  "password": "password123"
+    "email": "user@example.com",
+    "password": "password123"
 }
 ```
 
@@ -162,10 +162,10 @@ Example request body:
 
 ```json
 {
-  "title": "Complete project",
-  "description": "Finish the REST API project",
-  "status": "Pending",
-  "dueDate": "2026-08-30"
+    "title": "Complete project",
+    "description": "Finish the REST API project",
+    "status": "Pending",
+    "dueDate": "2026-08-30"
 }
 ```
 
@@ -201,8 +201,8 @@ Example request body:
 
 ```json
 {
-  "name": "Development",
-  "description": "Software development tasks"
+    "name": "Development",
+    "description": "Software development tasks"
 }
 ```
 
@@ -280,24 +280,24 @@ npm test
 
 The API can also be tested manually using tools such as:
 
-* Postman
-* Insomnia
-* cURL
+-   Postman
+-   Insomnia
+-   cURL
 
 For protected routes, first obtain a JWT and include it in the `Authorization` header.
 
 ## What This Project Demonstrates
 
-* Backend development with Node.js and Express
-* REST API design
-* CRUD operations
-* MongoDB and Mongoose
-* Schema-based data modeling
-* JWT authentication
-* Password hashing with bcrypt
-* Protected routes
-* Async/await
-* HTTP request handling and status codes
+-   Backend development with Node.js and Express
+-   REST API design
+-   CRUD operations
+-   MongoDB and Mongoose
+-   Schema-based data modeling
+-   JWT authentication
+-   Password hashing with bcrypt
+-   Protected routes
+-   Async/await
+-   HTTP request handling and status codes
 
 ## Author
 
