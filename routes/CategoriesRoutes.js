@@ -1,39 +1,7 @@
 const express = require('express');
-const jwt = require('jsonwebtoken');
 const router = express.Router();
 const Category = require('../models/Category');
-
-const JWT_SECRET = process.env.JWT_SECRET;
-
-
-// Middleware to verify JWT
-const verifyToken = (req, res, next) => {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader) {
-        return res.status(401).send('Authentication token is required');
-    }
-
-    if (!JWT_SECRET) {
-        console.error('JWT_SECRET environment variable is not configured');
-        return res.status(500).send('Server configuration error');
-    }
-
-    // Supports:
-    // Authorization: Bearer <token>
-    // Authorization: <token>
-    const token = authHeader.startsWith('Bearer ')
-        ? authHeader.slice(7)
-        : authHeader;
-
-    try {
-        const decoded = jwt.verify(token, JWT_SECRET);
-        req.user = decoded;
-        next();
-    } catch (err) {
-        return res.status(401).send('Invalid or expired token');
-    }
-};
+const { verifyToken } = require('../middleware/auth');
 
 
 // Get all categories
